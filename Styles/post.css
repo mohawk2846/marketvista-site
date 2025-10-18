@@ -1,0 +1,14 @@
+/* styles/post.css — бізнес-версія */
+.post_title {
+  font-family: 'Poppins', 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 22px;
+  margin-bottom: 10px;
+  color: #0f172a;
+}
+.post_text { text-align: justify; color: #334155; }
+.post_image {
+  margin-top: 10px; margin-right: 16px;
+  width: 220px; height: 220px; object-fit: cover;
+  float: left; border-radius: 10px; border: 1px solid #e5e7eb;
+}

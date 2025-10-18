@@ -1,0 +1,642 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <link rel="icon" type="Logo of company" href="Images/logocompany.png" />
+    <meta name="keywords" content="MarketVista, про нас, аналітика ринку, дашборди" />
+    <meta name="description" content="Про MarketVista: місія, історія, команда та можливості платформи." />
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>MarketVista — About us</title>
+    <link href="https://fonts.googleapis.com/css?family=Arvo" rel="stylesheet" type="text/css" />
+    <link href="Styles/style.css" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+
+    <style>
+      .auth-buttons{
+        position: fixed;
+        top: 18px;
+        right: 18px;
+        z-index: 1100;
+        display: flex;
+        gap: 10px;
+      }
+      .auth-buttons .reg-btn,
+      .auth-buttons .login-btn{
+        position: static !important;
+        top: auto !important;
+        right: auto !important;
+        margin: 0;
+        line-height: 1;
+        white-space: nowrap;
+      }
+      .login-btn{
+        padding: 10px 16px;
+        border-radius: 10px;
+        border: 1px solid #0d6efd;
+        background: #ffffff;
+        color: #0d6efd;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 6px 16px rgba(0,0,0,.06);
+        transition: background .2s ease, color .2s ease, transform .02s ease, border-color .2s ease;
+      }
+      .login-btn:hover{ background:#0d6efd; color:#fff; border-color:#0b5ed7; }
+      .login-btn:active{ transform: translateY(1px); }
+
+      .consult-btn{
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 1100;
+        padding: 12px 16px;
+        border: 0;
+        border-radius: 999px;
+        background: #10b981;
+        color: #fff;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 10px 24px rgba(0,0,0,.16);
+        transition: transform .05s ease, background .2s ease, box-shadow .2s ease;
+      }
+      .consult-btn:hover{ background:#0ea371; box-shadow: 0 14px 28px rgba(0,0,0,.18); }
+      .consult-btn:active{ transform: translateY(1px); }
+      .consult-btn .dot{ display:inline-block; width:8px; height:8px; border-radius:999px; background:#fff; margin-right:8px; }
+      @media (max-width: 520px){
+        .consult-btn{ right: 14px; bottom: 14px; padding: 10px 14px; }
+      }
+      .user-pill{
+        display:inline-flex; align-items:center; gap:8px;
+        padding:8px 12px; border:1px solid #e5e7eb; border-radius:999px;
+        background:#ffffff; font-weight:600; font-size:14px;
+        box-shadow:0 6px 16px rgba(0,0,0,.06);
+        max-width:48vw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+      }
+      .logout-btn{
+        padding: 10px 14px; border-radius: 10px; border: 1px solid #e11d48;
+        background:#fff; color:#e11d48; font-weight:700; cursor:pointer;
+        box-shadow:0 6px 16px rgba(0,0,0,.06);
+        transition:background .2s ease, color .2s ease, transform .02s ease, border-color .2s ease;
+      }
+      .logout-btn:hover{ background:#e11d48; color:#fff; border-color:#be123c; }
+      .logout-btn:active{ transform: translateY(1px); }
+    </style>
+
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script>
+      (function(){
+        /* Публічний ключ EmailJS */
+        emailjs.init("g2cpXsRBMHCiCeii3");
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="bg">
+      <div id="outer">
+        <div id="header">
+          <div id="logo">
+            <h1><a href="Index.html">MarketVista</a></h1>
+          </div>
+          <div id="nav">
+            <ul>
+              <li><a href="Index.html">Головна</a></li>
+              <li class="first active"><a href="About.html">Про нас</a></li>
+              <li><a href="map.html">Мапа</a></li>
+            </ul>
+            <br class="clear" />
+          </div>
+        </div>
+
+        <div class="auth-buttons">
+          <button id="openLogin" class="login-btn" type="button">Увійти</button>
+          <button id="openReg" class="reg-btn" type="button">Реєстрація</button>
+        </div>
+
+        <button id="openConsult" class="consult-btn" type="button">
+          <span class="dot"></span>Консультація
+        </button>
+
+        <!-- Реєстрація -->
+        <div id="regBackdrop" class="modal-backdrop" aria-hidden="true">
+          <div class="modal" role="dialog" aria-modal="true" aria-labelledby="regTitle">
+            <header>
+              <h3 id="regTitle">Створити обліковий запис</h3>
+              <button class="close" id="closeReg" aria-label="Закрити">×</button>
+            </header>
+            <form id="regForm" novalidate="novalidate">
+              <div class="row">
+                <label for="regName">Ім’я та прізвище</label>
+                <input id="regName" name="name" type="text" required="required" placeholder="Іван Іванов" />
+              </div>
+              <div class="row">
+                <label for="regEmail">Email</label>
+                <input id="regEmail" name="email" type="email" required="required" placeholder="you@example.com" />
+              </div>
+              <div class="row">
+                <label for="regPhone">Телефон (необов’язково)</label>
+                <input id="regPhone" name="phone" type="tel" placeholder="+380..." />
+              </div>
+              <div class="row">
+                <label for="regPassword">Пароль</label>
+                <input id="regPassword" name="password" type="password" required="required" minlength="6" placeholder="Мінімум 6 символів" />
+              </div>
+              <div class="actions">
+                <button type="button" class="ghost" id="cancelReg">Скасувати</button>
+                <button type="submit" id="regSubmitBtn">Зареєструватися</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Логін -->
+        <div id="loginBackdrop" class="modal-backdrop" aria-hidden="true">
+          <div class="modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+            <header>
+              <h3 id="loginTitle">Увійти в обліковий запис</h3>
+              <button class="close" id="closeLogin" aria-label="Закрити">×</button>
+            </header>
+            <form id="loginForm" novalidate="novalidate">
+              <div class="row">
+                <label for="loginEmail">Email</label>
+                <input id="loginEmail" name="email" type="email" required="required" placeholder="you@example.com" />
+              </div>
+              <div class="row">
+                <label for="loginPassword">Пароль</label>
+                <input id="loginPassword" name="password" type="password" required="required" minlength="6" placeholder="Ваш пароль" />
+              </div>
+              <div class="row" style="display:flex;align-items:center;gap:8px;">
+                <input id="loginRemember" name="remember" type="checkbox" style="width:auto;" />
+                <label for="loginRemember" style="margin:0;">Запам’ятати мене</label>
+              </div>
+              <div class="actions">
+                <button type="button" class="ghost" id="cancelLogin">Скасувати</button>
+                <button type="submit">Увійти</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Консультація (ОНОВЛЕНО: без «Тема», лише Email у способі зв’язку) -->
+        <div id="consultBackdrop" class="modal-backdrop" aria-hidden="true">
+          <div class="modal" role="dialog" aria-modal="true" aria-labelledby="consultTitle">
+            <header>
+              <h3 id="consultTitle">Запит на консультацію</h3>
+              <button class="close" id="closeConsult" aria-label="Закрити">×</button>
+            </header>
+            <form id="consultForm" novalidate="novalidate">
+              <div class="row">
+                <label for="cName">Як до вас звертатися?</label>
+                <input id="cName" name="name" type="text" required="required" placeholder="Іван Іванов" />
+              </div>
+              <div class="row">
+                <label for="cContact">Email</label>
+                <input id="cContact" name="contact" type="email" required="required" placeholder="you@example.com" />
+              </div>
+
+              <!-- Видалено блок «Тема» -->
+
+              <div class="row">
+                <label for="cMessage">Коротко опишіть запит</label>
+                <textarea id="cMessage" name="message" rows="4" placeholder="Чим можемо допомогти?" style="width:100%;padding:10px 12px;border:1px solid #e5e7eb;border-radius:12px;resize:vertical;"></textarea>
+              </div>
+              <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+                <label style="font-size:14px;color:#475569;">Зручний спосіб зв’язку:</label>
+                <label><input type="radio" name="pref" value="email" checked="checked" /> Email</label>
+                <!-- Прибрано Телефон і Telegram -->
+              </div>
+              <div class="row" style="display:flex;align-items:center;gap:8px;">
+                <input id="cAgree" type="checkbox" style="width:auto;" required="required" />
+                <label for="cAgree" style="margin:0;font-size:13px;color:#475569;">Погоджуюсь із обробкою персональних даних для зв’язку зі мною</label>
+              </div>
+              <div class="actions">
+                <button type="button" class="ghost" id="cancelConsult">Скасувати</button>
+                <button type="submit">Надіслати запит</button>
+              </div>
+              <p class="muted" style="font-size:12px;margin-top:8px;color:#64748b;">Зазвичай відповідаємо протягом робочого дня.</p>
+            </form>
+          </div>
+        </div>
+
+        <div id="banner">
+          MarketVista — твій провідник у світі ринкових трендів.
+        </div>
+
+        <div id="main">
+          <div id="sidebar" class="card">
+            <h3>Контакти</h3>
+            <p class="muted">Ми на зв’язку в будні з 09:00 до 18:00.</p>
+            <ul style="margin: 0; padding-left: 18px; line-height: 1.9;">
+              <li>Продажі та демо: <strong>+380 (44) 399-12-34</strong></li>
+              <li>Підтримка клієнтів: <strong>+380 (67) 555-78-90</strong></li>
+              <li>Партнерства: <strong>+380 (93) 222-45-67</strong></li>
+            </ul>
+            <p style="margin-top: 10px;">
+              Email: <a href="mailto:hello@marketvista.app">alker6466@gmail.com</a><br />
+              Офіс: Київ, вул. Аналітики, 10
+            </p>
+
+            <hr style="margin:16px 0; border:0; border-top:1px solid var(--line);" />
+
+            <h3 style="margin-top:0;">Оновлення продукту</h3>
+            <ul style="margin:0; padding-left:18px; line-height:1.8;">
+              <li><strong>Вересень 2025:</strong> Нові карти для геоаналізу із теплокартами.</li>
+              <li><strong>Серпень 2025:</strong> Алерти за KPI у Telegram/Email.</li>
+              <li><strong>Липень 2025:</strong> Конструктор власних метрик та формул.</li>
+            </ul>
+
+
+
+            <div class="card" style="margin-top:16px;">
+              <h3>Швидкі посилання</h3>
+              <ul style="margin:0; padding-left:18px; line-height:1.9;">
+               
+                <li><a href="Docs/Часті%20запитання.docx" target="_blank" rel="noopener">Часті запитання(DOCX)</a></li>
+              </ul>
+            </div>
+
+
+
+
+          <div class="card" style="margin-top:16px;">
+          <h3>Завантаження</h3>
+          <p style="margin:6px 0 0 0; line-height:1.9;">
+            <!-- Презентація MarketVista -->
+            <a href="Docs/Презентація%20MarketVista.pptx" target="_blank" rel="noopener">
+              Презентація MarketVista (PPTX)
+            </a>
+          <br/>
+            <!-- Огляд можливостей -->
+          <a href="Docs/Огляд%20можливостей.pptx" target="_blank" rel="noopener">
+            Огляд можливостей (PPTX)
+          </a>
+          </p>
+          </div>
+            <div class="card" style="margin-top:16px;">
+              <h3>Вакансії</h3>
+              <p class="muted" style="margin-top:6px;">Шукаємо Data Analyst (Middle) та Front-End Engineer (React). Надсилай CV на <a href="mailto:jobs@marketvista.app">alker6466@gmail.com</a>.</p>
+            </div>
+          </div>
+
+          <div id="content">
+            <div id="box1">
+              <h2>Про MarketVista</h2>
+              <p>
+                <strong>MarketVista</strong> — веб-платформа для аналізу ринкових тенденцій, що поєднує збір даних із відкритих і комерційних джерел,
+                статистичні моделі та інтерактивні дашборди. Ми допомагаємо бізнесу швидко виявляти закономірності, відстежувати конкурентів
+                і приймати рішення на основі даних.
+              </p>
+              <div class="card">
+                <h3>Наша місія</h3>
+                <p>Зробити аналітику ринку прозорою, швидкою та доступною для команд будь-якого розміру — від стартапів до корпорацій.</p>
+              </div>
+            </div>
+
+            <div id="box2">
+              <h2>Історія та віхи</h2>
+              <ul style="margin:0; padding-left: 18px;">
+                <li><strong>2021 — Заснування.</strong> Ідея єдиної платформи ринкової аналітики.</li>
+                <li><strong>2022 — MVP і перші клієнти.</strong> Перші дашборди трендів, імпорт CSV та API.</li>
+                <li><strong>2023 — Розширення B2B.</strong> Потокові дані, алерти та ролі користувачів, інтеграції з BI.</li>
+                <li><strong>2024 — Моделі прогнозування.</strong> Прогноз попиту/виручки, когорти, сегментація.</li>
+                <li><strong>2025 — Сьогодні.</strong> Бібліотека шаблонів дашбордів, прискорені обчислення, покращені карти.</li>
+              </ul>
+
+              <div class="card" style="margin-top:16px;">
+                <h3>Що всередині платформи</h3>
+                <ul style="margin:0; padding-left: 18px;">
+                  <li>Збирання даних: API-конектори, файли, web-парсинг (де це правомірно).</li>
+                  <li>Аналітика: тренди, сезонність, когорти, порівняння категорій, моніторинг конкурентів.</li>
+                  <li>Візуалізація: інтерактивні графіки, карти, таблиці з фільтрами та сортуванням.</li>
+                  <li>Інфраструктура: ролі доступу, шифрування, резервування даних.</li>
+                </ul>
+              </div>
+
+              <div class="card" style="margin-top:16px;">
+                <h3>Для кого</h3>
+                <p>Маркетинг- і аналітичні команди, відділи продажів, стратегічний менеджмент, продуктові команди й дослідники ринку.</p>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top: 8px;">
+              <h3>Цінності</h3>
+              <ul style="margin:0; padding-left: 18px;">
+                <li>Довіра до даних і прозорість методологій.</li>
+                <li>Швидкість інсайтів без втрати якості.</li>
+                <li>Етичний збір і використання інформації.</li>
+                <li>Конфіденційність і безпека даних (шифрування, контроль доступу).</li>
+                <li>Відтворюваність результатів (версіонування джерел і методик).</li>
+                <li>Перевірка якості: валідація моделей і моніторинг аномалій.</li>
+                <li>Сумісність і відкриті формати (CSV, JSON, API, інтеграції).</li>
+              </ul>
+            </div>
+            <br class="clear" />
+          </div>
+          <br class="clear" />
+        </div>
+
+        <div id="footer">
+          <div id="footerSidebar">
+            <p class="muted">© 2025 MarketVista. Дані → Інсайти → Рішення.</p>
+
+            <div class="social-icons">
+              <a href="https://t.me/MarketVistaukr" target="_blank" class="social-btn tg" aria-label="Telegram">
+                <i class="fab fa-telegram-plane"></i>
+              </a>
+              <a href="https://facebook.com/marketvista" target="_blank" class="social-btn fb" aria-label="Facebook">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="https://www.instagram.com/marketvistaukr" target="_blank" class="social-btn ig" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+              </a>
+            </div>
+          </div>
+          <br class="clear" />
+        </div>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+      </div>
+      <div id="copyright"></div>
+    </div>
+
+    <!-- Реєстрація (EmailJS + локальне збереження користувача) -->
+    <script type="text/javascript">
+    (function(){
+      var openBtn = document.getElementById('openReg');
+      var backdrop = document.getElementById('regBackdrop');
+      var closeBtn = document.getElementById('closeReg');
+      var cancelBtn = document.getElementById('cancelReg');
+      var form = document.getElementById('regForm');
+      var submitBtn = document.getElementById('regSubmitBtn');
+
+      function openModal(){
+        backdrop.style.display = 'flex';
+        backdrop.setAttribute('aria-hidden','false');
+        var first = document.getElementById('regName'); if(first) first.focus();
+      }
+      function closeModal(){
+        backdrop.style.display = 'none';
+        backdrop.setAttribute('aria-hidden','true');
+      }
+
+      if(openBtn) openBtn.addEventListener('click', openModal);
+      if(closeBtn) closeBtn.addEventListener('click', closeModal);
+      if(cancelBtn) cancelBtn.addEventListener('click', closeModal);
+      if(backdrop) backdrop.addEventListener('click', function(e){ if(e.target===backdrop) closeModal(); });
+      window.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+
+      if(form) form.addEventListener('submit', async function(e){
+        e.preventDefault();
+        var data = Object.fromEntries(new FormData(form).entries());
+
+        if(!data.name || !data.email || !data.password || data.password.length < 6){
+          alert('Заповніть обов’язкові поля та перевірте довжину паролю (мін. 6).');
+          return;
+        }
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){
+          alert('Введи коректний email.');
+          return;
+        }
+
+        if(submitBtn){ submitBtn.disabled = true; submitBtn.textContent = 'Надсилаємо...'; }
+
+        var templateParams = {
+          to_email: data.email,
+          to_name: data.name,
+          subject: "Підтвердження реєстрації MarketVista",
+          message: "Дякуємо за реєстрацію в MarketVista! Тепер ви маєте доступ до аналітики ринку та інтерактивних дашбордів.",
+          phone: data.phone || ""
+        };
+
+        try {
+          const res = await emailjs.send("service_t0lg6s8", "template_0mvq3vg", templateParams);
+          if(res && res.status === 200){
+            try{
+              var users = JSON.parse(localStorage.getItem('mv_users')||'[]');
+              var idx = users.findIndex(u=>u.email===data.email);
+              var u = { email:data.email, name:data.name, phone:data.phone||"", password:data.password };
+              if(idx>=0) users[idx]=u; else users.push(u);
+              localStorage.setItem('mv_users', JSON.stringify(users));
+            }catch(e){ console.warn('local users save failed', e); }
+
+            alert('✅ Реєстрація успішна! Лист надіслано на ' + data.email);
+            form.reset(); closeModal();
+            window.dispatchEvent(new CustomEvent('mv-auth-changed'));
+          } else {
+            alert('⚠️ Не вдалося надіслати лист. Спробуй пізніше.');
+          }
+        } catch (err) {
+          console.error(err);
+          alert('❌ Помилка надсилання. Перевір налаштування EmailJS (Service/Template/Public Key).');
+        } finally {
+          if(submitBtn){ submitBtn.disabled = false; submitBtn.textContent = 'Зареєструватися'; }
+        }
+      });
+    })();
+    </script>
+
+    <!-- Логін -->
+    <script type="text/javascript">
+    (function(){
+      var openBtn = document.getElementById('openLogin');
+      var backdrop = document.getElementById('loginBackdrop');
+      var closeBtn = document.getElementById('closeLogin');
+      var cancelBtn = document.getElementById('cancelLogin');
+      var form = document.getElementById('loginForm');
+
+      function openModal(){
+        backdrop.style.display = 'flex';
+        backdrop.setAttribute('aria-hidden','false');
+        var first = document.getElementById('loginEmail'); if(first) first.focus();
+      }
+      function closeModal(){
+        backdrop.style.display = 'none';
+        backdrop.setAttribute('aria-hidden','true');
+      }
+
+      if(openBtn) openBtn.addEventListener('click', openModal);
+      if(closeBtn) closeBtn.addEventListener('click', closeModal);
+      if(cancelBtn) cancelBtn.addEventListener('click', closeModal);
+      if(backdrop) backdrop.addEventListener('click', function(e){ if(e.target===backdrop) closeModal(); });
+      window.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+
+      if(form) form.addEventListener('submit', function(e){
+        e.preventDefault();
+        var data = Object.fromEntries(new FormData(form).entries());
+        if(!data.email || !data.password || data.password.length < 6){
+          alert('Введи коректний email і пароль (мін. 6 символів).');
+          return;
+        }
+
+        var users = [];
+        try{ users = JSON.parse(localStorage.getItem('mv_users')||'[]'); }catch(_){}
+        var user = users.find(u => u.email === data.email);
+
+        if(!user || user.password !== data.password){
+          alert('Невірний email або пароль.');
+          return;
+        }
+
+        try{
+          localStorage.setItem('mv_session', JSON.stringify({ email:user.email, ts:Date.now() }));
+        }catch(_){}
+        window.dispatchEvent(new CustomEvent('mv-auth-changed'));
+
+        alert('Успішний вхід. Вітаємо, ' + (user.name || user.email) + '!');
+        form.reset(); closeModal();
+      });
+    })();
+    </script>
+
+    <!-- Консультація (оновлений JS під спрощену форму) -->
+    <script type="text/javascript">
+(function(){
+  var openBtn = document.getElementById('openConsult');
+  var backdrop = document.getElementById('consultBackdrop');
+  var submitBtn = null;
+
+  function cacheNodes(){
+    backdrop = document.getElementById('consultBackdrop');
+    submitBtn = document.querySelector('#consultForm button[type="submit"]');
+  }
+
+  function openModal(){
+    cacheNodes();
+    if(!backdrop) return;
+    backdrop.style.display = 'flex';
+    backdrop.setAttribute('aria-hidden','false');
+    var first = document.getElementById('cName'); if(first) first.focus();
+  }
+  function closeModal(){
+    if(!backdrop) return;
+    backdrop.style.display = 'none';
+    backdrop.setAttribute('aria-hidden','true');
+  }
+
+  if(openBtn) openBtn.addEventListener('click', openModal);
+  window.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+
+  document.addEventListener('click', function(e){
+    if(e.target && e.target.id === 'closeConsult'){ cacheNodes(); closeModal(); }
+    if(e.target && e.target.id === 'cancelConsult'){ cacheNodes(); closeModal(); }
+    if(e.target && e.target.id === 'consultBackdrop'){ cacheNodes(); if(e.target===backdrop) closeModal(); }
+  });
+
+  document.addEventListener('submit', async function(e){
+    if(!(e.target && e.target.id === 'consultForm')) return;
+    e.preventDefault();
+
+    var data = Object.fromEntries(new FormData(e.target).entries());
+    var email = (data.contact || '').trim();
+
+    // валідація
+    if(!data.name || !email || !document.getElementById('cAgree').checked){
+      alert('Будь ласка, заповніть ім’я, email та підтвердіть згоду.');
+      return;
+    }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      alert('Введіть коректний email.');
+      return;
+    }
+
+    // підставляємо у шаблон EmailJS
+    var templateParams = {
+      to_email: email,
+      to_name: data.name,
+      subject: "MarketVista: ваш запит на консультацію отримано",
+      message:
+        (data.message && data.message.trim()
+          ? "Ваш запит: " + data.message.trim() + "\n\n"
+          : "") +
+        "Дякуємо за звернення до MarketVista! Ми зв’яжемося з вами найближчим часом.",
+      phone: "" // залишаємо порожнім — цього поля немає у формі
+    };
+
+    try{
+      if(submitBtn){ submitBtn.disabled = true; submitBtn.textContent = "Надсилаємо..."; }
+
+      // ⚙️ надіслати лист користувачу
+      const res = await emailjs.send("service_t0lg6s8", "template_udqyx4d", templateParams);
+      if(res && res.status === 200){
+        alert("✅ Запит надіслано! Ми також відправили лист підтвердження на " + email);
+        e.target.reset();
+        closeModal();
+      }else{
+        alert("⚠️ Не вдалося надіслати лист. Спробуйте пізніше.");
+      }
+    }catch(err){
+      console.error(err);
+      alert("❌ Помилка надсилання. Перевір налаштування EmailJS (Service/Template/Public Key).");
+    }finally{
+      if(submitBtn){ submitBtn.disabled = false; submitBtn.textContent = "Надіслати запит"; }
+    }
+  });
+})();
+</script>
+
+    <!-- Рендер UI: показ email користувача + Вийти / або кнопки Увійти/Реєстрація -->
+    <script>
+    (function(){
+      window.MVAuth = window.MVAuth || (function(){
+        function upsertUser(u){
+          try{
+            var users = JSON.parse(localStorage.getItem('mv_users')||'[]');
+            var i = users.findIndex(x=>x.email===u.email);
+            if(i>=0) users[i]=u; else users.push(u);
+            localStorage.setItem('mv_users', JSON.stringify(users));
+          }catch(_){}
+        }
+        function findUserByEmail(email){
+          try{
+            var users = JSON.parse(localStorage.getItem('mv_users')||'[]');
+            return users.find(u=>u.email===email)||null;
+          }catch(_){ return null; }
+        }
+        function setSession(email){ localStorage.setItem('mv_session', JSON.stringify({email:email, ts:Date.now()})); }
+        function getSession(){ try{ return JSON.parse(localStorage.getItem('mv_session')||'null'); }catch(_){ return null; } }
+        function clearSession(){ localStorage.removeItem('mv_session'); }
+        return { upsertUser, findUserByEmail, setSession, getSession, clearSession };
+      })();
+
+      function openLoginModal(){
+        var b = document.getElementById('loginBackdrop');
+        if(b){ b.style.display='flex'; b.setAttribute('aria-hidden','false'); var f=document.getElementById('loginEmail'); if(f) f.focus(); }
+      }
+      function openRegModal(){
+        var b = document.getElementById('regBackdrop');
+        if(b){ b.style.display='flex'; b.setAttribute('aria-hidden','false'); var f=document.getElementById('regName'); if(f) f.focus(); }
+      }
+
+      function renderAuthUI(){
+        var box = document.querySelector('.auth-buttons');
+        if(!box) return;
+
+        var sess = window.MVAuth.getSession();
+        if(sess && sess.email){
+          box.innerHTML = ''
+            + '<span class="user-pill" title="'+sess.email+'">'+sess.email+'</span>'
+            + '<button id="mvLogout" class="logout-btn" type="button">Вийти</button>';
+          var lo = document.getElementById('mvLogout');
+          if(lo){
+            lo.addEventListener('click', function(){
+              window.MVAuth.clearSession();
+              renderAuthUI();
+              alert('Ви вийшли з акаунту.');
+            });
+          }
+        } else {
+          box.innerHTML = ''
+            + '<button id="openLogin" class="login-btn" type="button">Увійти</button>'
+            + '<button id="openReg" class="reg-btn" type="button">Реєстрація</button>';
+          var log = document.getElementById('openLogin');
+          var reg = document.getElementById('openReg');
+          if(log) log.addEventListener('click', openLoginModal);
+          if(reg) reg.addEventListener('click', openRegModal);
+        }
+      }
+
+      window.addEventListener('mv-auth-changed', renderAuthUI);
+      document.addEventListener('DOMContentLoaded', renderAuthUI);
+      if(document.readyState === 'complete' || document.readyState === 'interactive'){ renderAuthUI(); }
+    })();
+    </script>
+  </body>
+</html>
